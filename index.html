@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ANNA SETU – Bridging Food. Nourishing Lives.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { forest: '#173F32', cream: '#F5F1E7', saffron: '#E07A1F' },
+  fontFamily: { sans: ['Mukta', 'sans-serif'] }
+} } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23173F32'/%3E%3Cpath d='M10 44 Q32 8 54 44' fill='none' stroke='%23F5F1E7' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M6 48 H58' stroke='%23F5F1E7' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M22 31 V47 M32 26 V47 M42 31 V47' stroke='%23F5F1E7' stroke-width='2.5' stroke-linecap='round' opacity='.7'/%3E%3Ccircle cx='32' cy='15' r='6' fill='%23E07A1F'/%3E%3C/svg%3E">
+<style>
+  :root { --forest:#173F32; --forest-deep:#0f2d24; --cream:#F5F1E7; --saffron:#E07A1F; --line:#e3dccb; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'Mukta', sans-serif; background:var(--cream); color:#26332d; -webkit-font-smoothing:antialiased; line-height:1.55; background-image:radial-gradient(rgba(23,63,50,.06) 1px, transparent 1px); background-size:26px 26px; }
+  h1, h2, h3 { line-height:1.15; letter-spacing:-.01em; }
+  label { font-weight:600; color:var(--forest); font-size:.95rem; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:.4rem; border-radius:9999px; padding:.65rem 1.4rem; font-weight:700; cursor:pointer; transition:transform .15s, box-shadow .15s, background .15s, color .15s; }
+  .btn:hover { transform:translateY(-1px); }
+  .btn:disabled { opacity:.5; cursor:not-allowed; transform:none; }
+  .btn:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline:3px solid var(--saffron); outline-offset:2px; }
+  .btn-primary { background:var(--forest); color:#fff; box-shadow:0 6px 16px -8px rgba(23,63,50,.6); }
+  .btn-primary:hover { background:var(--forest-deep); }
+  .btn-accent { background:var(--saffron); color:#fff; box-shadow:0 8px 18px -8px rgba(224,122,31,.7); }
+  .btn-accent:hover { background:#c96a15; }
+  .btn-light { background:#fff; color:var(--forest); border:1.5px solid var(--forest); }
+  .btn-light:hover { background:var(--forest); color:#fff; }
+  .btn-danger { background:#fff; color:#b42318; border:1.5px solid #b42318; }
+  .btn-danger:hover { background:#b42318; color:#fff; }
+  .card { background:#fff; border-radius:1.25rem; border:1px solid var(--line); box-shadow:0 1px 2px rgba(23,63,50,.05), 0 14px 30px -20px rgba(23,63,50,.25); }
+  .card-hover { transition:transform .2s, box-shadow .2s; }
+  .card-hover:hover { transform:translateY(-4px); box-shadow:0 2px 4px rgba(23,63,50,.06), 0 22px 36px -18px rgba(23,63,50,.35); }
+  .field { width:100%; margin-top:.3rem; border:1.5px solid #d6cfbc; border-radius:.85rem; padding:.65rem .9rem; background:#fff; font-weight:400; color:#26332d; transition:border-color .15s, box-shadow .15s; }
+  .field:focus { border-color:var(--forest); box-shadow:0 0 0 3px rgba(23,63,50,.12); }
+  .nav-link { padding:.4rem .8rem; border-radius:9999px; font-weight:600; transition:background .15s; }
+  .nav-link:hover { background:rgba(23,63,50,.08); }
+  .hero { background-color:var(--forest); background-image:radial-gradient(rgba(245,241,231,.09) 1.2px, transparent 1.2px); background-size:22px 22px; }
+  .page-title { font-size:2rem; font-weight:800; color:var(--forest); }
+  table th { font-weight:700; color:var(--forest); }
+  table tbody tr:hover { background:#faf7ef; }
+
+  .hero-photo { background-color:#173F32; background-image:radial-gradient(rgba(245,241,231,.09) 1.2px, transparent 1.2px), linear-gradient(rgba(15,45,36,.84), rgba(23,63,50,.9)), url('images/hero.jpg'); background-size:22px 22px, cover, cover; background-position:0 0, center, center; }
+  .cta-photo { background-color:#173F32; background-image:linear-gradient(rgba(15,45,36,.82), rgba(23,63,50,.88)), url('images/cta.jpg'); background-size:cover; background-position:center; }
+  .auth-photo { background-color:#173F32; background-image:radial-gradient(rgba(245,241,231,.09) 1.2px, transparent 1.2px), linear-gradient(rgba(15,45,36,.45), rgba(15,45,36,.9)), url('images/auth.jpg'); background-size:22px 22px, cover, cover; background-position:0 0, center, center; }
+  .gallery-img { width:100%; height:15rem; object-fit:cover; display:block; }
+  @media (prefers-reduced-motion: reduce) { * { transition:none !important; scroll-behavior:auto !important; } }
+</style>
+</head>
+<body class="bg-cream text-slate-800 min-h-screen flex flex-col">
+
+<div id="nav"></div>
+<main id="app" class="flex-1"></main>
+<div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50"></div>
+
+<footer class="bg-forest-deep text-cream mt-16" style="background:#0f2d24">
+  <div class="max-w-6xl mx-auto px-4 py-10 grid gap-8 md:grid-cols-3 text-sm">
+    <div>
+      <div class="text-2xl font-extrabold">ANNA SETU <span class="font-semibold">अन्नसेतु</span></div>
+      <p class="mt-2 opacity-80 max-w-xs">Bridging Food. Nourishing Lives. A food rescue and redistribution platform that connects surplus food with people who need it.</p>
+    </div>
+    <div>
+      <div class="font-bold mb-2">Explore</div>
+      <ul class="grid gap-1 opacity-90">
+        <li><a class="hover:underline" href="#/">Home</a></li>
+        <li><a class="hover:underline" href="#/about">About, vision and team</a></li>
+        <li><a class="hover:underline" href="#/safety">Food safety guidelines</a></li>
+        <li><a class="hover:underline" href="#/login">Log in</a></li>
+        <li><a class="hover:underline" href="#/register">Register</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="font-bold mb-2">Report a problem</div>
+      <p class="opacity-80">To report an expired or unsafe listing, contact the ANNA SETU administrator. Unsafe listings can be removed and accounts suspended.</p>
+      <p class="mt-3 opacity-60">BCA Final-Year Project</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// =====================================================
+// STEP 1 FOR YOU: paste your two Supabase values here
+// (Supabase > Project Settings > API). Use the "anon public" key ONLY.
+// NEVER paste the "service_role" key anywhere.
+// =====================================================
+const SUPABASE_URL ='https://znnuuejthierozlxujoq.supabase.co';
+const SUPABASE_ANON_KEY ='sb_publishable_tMBpzd1P4ESr2AFQ1Zy_xw_55d_3_YS';
+// =====================================================
+
+
+// =====================================================
+// STEP 2 FOR YOU: edit your details here (About page)
+// Keep the quote marks. Photos go in the "images" folder.
+// =====================================================
+const SITE = {
+  college: 'Anand Mercantile College of Science, Management & Computer Technology (AMCOST)',
+  university: 'Sardar Patel University, Vallabh Vidyanagar',
+  contactEmail: 'projectsofajay@gmail.com',
+  founder: {
+    name: 'Parmar Ajaykumar Maheshbhai',
+    role: 'Founder and Project Lead',
+    photo: 'images/founder.jpg',
+    message: 'I built ANNA SETU because good food should reach hungry people, not the bin. Every wedding, restaurant and hostel has surplus food, and every city has people who need it. This platform is our small bridge between the two.'
+  },
+  team: []
+};  const configured = !SUPABASE_URL.startsWith('PASTE') && !SUPABASE_ANON_KEY.startsWith('PASTE');
+const sb = configured ? supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+let me = null, profile = null;
+
+const $app = document.getElementById('app');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = d => d ? new Date(d).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }) : '-';
+const hoursLeft = d => (new Date(d) - Date.now()) / 36e5;
+const go = h => { if (location.hash === h) route(); else location.hash = h; };
+const homeFor = () => profile?.role === 'admin' ? '#/admin' : profile?.role === 'ngo' ? '#/ngo' : '#/donor';
+
+function toast(msg, isError = false) {
+  const t = document.getElementById('toast');
+  t.innerHTML = `<div class="px-5 py-3 rounded-full shadow-lg text-white font-semibold ${isError ? 'bg-red-700' : 'bg-forest'}" role="status">${esc(msg)}</div>`;
+  setTimeout(() => { t.innerHTML = ''; }, 4500);
+}
+
+function nav() {
+  const here = (location.hash || '#/');
+  const l = (h, t) => `<a href="${h}" class="nav-link ${here === h ? 'bg-[#e9e3d1]' : ''}">${t}</a>`;
+  let links = l('#/', 'Home') + l('#/about', 'About') + l('#/safety', 'Food safety');
+  if (!profile) links += l('#/login', 'Log in') + `<a href="#/register" class="btn btn-accent !py-2">Join now</a>`;
+  else {
+    if (profile.role === 'donor') links += l('#/donor', 'My dashboard') + l('#/add', 'Add donation');
+    if (profile.role === 'ngo') links += l('#/listings', 'Find food') + l('#/ngo', 'My requests');
+    if (profile.role === 'admin') links += l('#/admin', 'Admin');
+    links += `<span class="hidden md:inline text-sm opacity-70 px-2">${esc(profile.full_name)}</span><button class="btn btn-light !py-2" onclick="logout()">Log out</button>`;
+  }
+  const mark = `<svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#173F32"/><path d="M10 44 Q32 8 54 44" fill="none" stroke="#F5F1E7" stroke-width="4.5" stroke-linecap="round"/><path d="M6 48 H58" stroke="#F5F1E7" stroke-width="4.5" stroke-linecap="round"/><path d="M22 31 V47 M32 26 V47 M42 31 V47" stroke="#F5F1E7" stroke-width="2.5" stroke-linecap="round" opacity=".7"/><circle cx="32" cy="15" r="6" fill="#E07A1F"/></svg>`;
+  document.getElementById('nav').innerHTML = `
+  <header class="sticky top-0 z-40 border-b border-[#e3dccb]" style="background:rgba(245,241,231,.92);backdrop-filter:blur(8px)">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="#/" class="flex items-center gap-2 text-forest font-extrabold text-2xl leading-none">${mark}<span>ANNA SETU</span></a>
+      <nav class="flex flex-wrap items-center gap-1 text-forest" aria-label="Main">${links}</nav>
+    </div>
+  </header>`;
+}
+
+async function loadProfile() {
+  const { data, error } = await sb.from('profiles').select('*').eq('id', me.id).single();
+  if (error || !data) { toast('Could not load your profile. Please log in again.', true); await sb.auth.signOut(); me = null; profile = null; return; }
+  if (data.is_suspended) { await sb.auth.signOut(); me = null; profile = null; toast('Your account has been suspended. Please contact the administrator.', true); return; }
+  profile = data;
+}
+async function logout() { await sb.auth.signOut(); me = null; profile = null; go('#/'); }
+
+function need(role) {
+  if (!profile) { toast('Please log in first.', true); location.hash = '#/login'; return false; }
+  if (profile.role !== role) { toast('You do not have access to that page.', true); location.hash = homeFor(); return false; }
+  return true;
+}
+
+const statusBadge = s => {
+  const c = { available:'bg-green-100 text-green-800', reserved:'bg-amber-100 text-amber-800', collected:'bg-blue-100 text-blue-800', removed:'bg-red-100 text-red-800',
+              pending:'bg-amber-100 text-amber-800', accepted:'bg-green-100 text-green-800', rejected:'bg-red-100 text-red-800' }[s] || 'bg-slate-100';
+  return `<span class="px-3 py-1 rounded-full text-sm font-semibold ${c}">${esc(s)}</span>`;
+};
+
+function foodCard(d) {
+  const h = hoursLeft(d.collect_by);
+  const urgent = h > 0 && h < 3 ? `<span class="px-3 py-1 rounded-full text-sm font-bold bg-saffron text-white">Collect soon: ${Math.max(1, Math.round(h * 60))} min left</span>` : '';
+  return `<article class="card card-hover overflow-hidden flex flex-col">
+    ${d.image_url ? `<img src="${esc(d.image_url)}" alt="${esc(d.title)}" class="h-48 w-full object-cover">` : `<div class="h-48 bg-[#e9e3d1] flex items-center justify-center text-forest font-semibold">Photo not added</div>`}
+    <div class="p-4 flex flex-col gap-2 flex-1">
+      <div class="flex flex-wrap gap-2">${urgent}</div>
+      <h3 class="text-xl font-bold text-forest">${esc(d.title)}</h3>
+      <p class="text-sm"><span class="px-2.5 py-0.5 rounded-full bg-[#e9e3d1] text-forest font-semibold">${esc(d.category)}</span> &nbsp;${esc(d.quantity)} ${esc(d.unit)} · ${esc(d.city)}</p>
+      <p class="text-sm">Collect by ${fmt(d.collect_by)}</p>
+      <a href="#/donation/${d.id}" class="btn btn-primary mt-auto">View details</a>
+    </div></article>`;
+}
+
+// ---------------- PAGES ----------------
+
+async function pHome() {
+  let s = { donations: 0, completed: 0, portions: 0, donors: 0, ngos: 0 };
+  const r = await sb.rpc('get_public_stats'); if (!r.error && r.data) s = r.data;
+  const bridge = `<svg viewBox="0 0 480 340" class="w-full h-auto" role="img" aria-label="A bridge connecting a food donor to an NGO">
+    <rect x="0" y="262" width="480" height="78" rx="18" fill="#0f2d24"/>
+    <path d="M60 258 Q240 20 420 258" fill="none" stroke="#F5F1E7" stroke-width="7" stroke-linecap="round"/>
+    <g stroke="#F5F1E7" stroke-width="2.5" opacity=".55">
+      <line x1="110" y1="258" x2="110" y2="138"/><line x1="160" y1="258" x2="160" y2="98"/><line x1="210" y1="258" x2="210" y2="76"/>
+      <line x1="270" y1="258" x2="270" y2="76"/><line x1="320" y1="258" x2="320" y2="98"/><line x1="370" y1="258" x2="370" y2="138"/></g>
+    <circle cx="240" cy="64" r="11" fill="#E07A1F"/>
+    <g><circle cx="60" cy="236" r="34" fill="#E07A1F"/>
+      <path d="M44 232 h32 a16 16 0 0 1 -32 0z M50 224 q2 -6 6 0 M60 222 q2 -6 6 0" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g><circle cx="420" cy="236" r="34" fill="#F5F1E7"/>
+      <path d="M402 238 l18 -16 l18 16 v16 h-36z M414 254 v-10 h12 v10" fill="none" stroke="#173F32" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <text x="60" y="296" text-anchor="middle" fill="#F5F1E7" font-size="17" font-weight="700" font-family="Mukta,sans-serif">Donor</text>
+    <text x="420" y="296" text-anchor="middle" fill="#F5F1E7" font-size="17" font-weight="700" font-family="Mukta,sans-serif">NGO</text>
+    <text x="240" y="312" text-anchor="middle" fill="#F5F1E7" font-size="22" font-weight="800" font-family="Mukta,sans-serif">अन्नसेतु</text></svg>`;
+  const steps = [['Register','Donors and NGOs create a free account in a minute.'],['List food','Donors add what is left, with a photo, storage details and a collection deadline.'],['Request','NGOs find food in their city and send a request.'],['Collect','The donor accepts, and the NGO collects before the deadline.'],['Record impact','Collection is confirmed and added to the platform’s impact numbers.']];
+  const stat = (n, t) => `<div class="px-2"><div class="text-4xl font-extrabold text-forest">${esc(n)}</div><div class="text-sm mt-1">${t}</div></div>`;
+  $app.innerHTML = `
+  <section class="hero hero-photo text-cream">
+    <div class="max-w-6xl mx-auto px-4 py-14 md:py-20 grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <h1 class="font-extrabold text-6xl md:text-8xl">अन्नसेतु</h1>
+        <p class="mt-3 text-2xl md:text-3xl font-semibold">Bridging Food. Nourishing Lives.</p>
+        <p class="mt-5 text-lg max-w-lg opacity-90">Restaurants, wedding halls, hostels and homes often have good food left over. Shelters, community kitchens and NGOs need it. ANNA SETU connects them before the food goes to waste.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#/register" class="btn btn-accent text-lg">Donate surplus food</a>
+          <a href="#/register" class="btn text-lg" style="background:#F5F1E7;color:#173F32">Register as an NGO</a>
+        </div>
+      </div>
+      <div class="hidden md:block">${bridge}</div>
+    </div>
+  </section>
+
+  <section class="max-w-6xl mx-auto px-4 -mt-10 relative">
+    <div class="card grid grid-cols-2 md:grid-cols-4 gap-4 p-6 text-center divide-x divide-[#e3dccb]">
+      ${stat(s.donations, 'Donations listed')}${stat(s.completed, 'Donations collected')}${stat(s.portions, 'Portions rescued')}${stat(Number(s.donors) + Number(s.ngos), 'Registered donors and NGOs')}
+    </div>
+  </section>
+
+  <section class="max-w-6xl mx-auto px-4 mt-20">
+    <h2 class="text-3xl md:text-4xl font-extrabold text-forest">How it works</h2>
+    <p class="mt-2 max-w-2xl">Five simple steps take surplus food from a kitchen to someone who needs it.</p>
+    <ol class="mt-8 grid md:grid-cols-5 gap-4">
+      ${steps.map(([t, d], i) => `<li class="card card-hover p-5"><div class="w-9 h-9 rounded-full bg-forest text-cream font-bold flex items-center justify-center">${i + 1}</div><h3 class="font-bold text-forest text-lg mt-3">${t}</h3><p class="text-sm mt-1">${d}</p></li>`).join('')}
+    </ol>
+  </section>
+
+  <section class="max-w-6xl mx-auto px-4 mt-20">
+    <h2 class="text-3xl md:text-4xl font-extrabold text-forest">Built for everyone in the chain</h2>
+    <div class="mt-8 grid md:grid-cols-3 gap-5">
+      <div class="card card-hover p-6"><h3 class="text-xl font-bold text-forest">Donors</h3><p class="mt-2">Restaurants, hotels, event organisers, hostels and households list surplus food in under a minute and see exactly who requests it.</p></div>
+      <div class="card card-hover p-6"><h3 class="text-xl font-bold text-forest">NGOs and recipients</h3><p class="mt-2">Browse food by city, category and quantity. Urgent listings are marked so nothing is missed before the deadline.</p></div>
+      <div class="card card-hover p-6"><h3 class="text-xl font-bold text-forest">Administrators</h3><p class="mt-2">Monitor activity, remove unsafe listings and suspend suspicious accounts to keep the platform trustworthy.</p></div>
+    </div>
+  </section>
+
+  <section class="max-w-6xl mx-auto px-4 mt-20">
+    <h2 class="text-3xl md:text-4xl font-extrabold text-forest">Good food deserves a plate</h2>
+    <p class="mt-2 max-w-2xl">Surplus food is still food. Together we can make sure it is eaten, not thrown away.</p>
+    <div id="gallery" class="mt-8 grid md:grid-cols-3 gap-5">
+      <figure class="card card-hover overflow-hidden"><img class="gallery-img" src="images/food1.jpg" alt="Freshly cooked meals ready to be shared" onerror="imgGone(this)"><figcaption class="p-4 font-semibold text-forest">Cooked meals ready for pickup</figcaption></figure>
+      <figure class="card card-hover overflow-hidden"><img class="gallery-img" src="images/food2.jpg" alt="Volunteers serving food to the community" onerror="imgGone(this)"><figcaption class="p-4 font-semibold text-forest">Volunteers and community kitchens</figcaption></figure>
+      <figure class="card card-hover overflow-hidden"><img class="gallery-img" src="images/food3.jpg" alt="Fresh fruits and vegetables" onerror="imgGone(this)"><figcaption class="p-4 font-semibold text-forest">Fresh produce that should not go to waste</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="max-w-6xl mx-auto px-4 mt-20">
+    <div class="card p-6 md:p-8 border-l-8 border-l-saffron grid md:grid-cols-3 gap-6 items-center">
+      <div class="md:col-span-2">
+        <h2 class="text-2xl md:text-3xl font-extrabold text-forest">Food safety comes first</h2>
+        <p class="mt-2">Every listing shows when the food was prepared, how it is stored and when it must be collected, along with a declaration from the donor. A listing is not a guarantee of safety, so receivers should always check the food before serving it.</p>
+      </div>
+      <div class="md:text-right"><a class="btn btn-light" href="#/safety">Read the guidelines</a></div>
+    </div>
+  </section>
+
+  <section class="max-w-6xl mx-auto px-4 mt-20">
+    <div class="cta-photo rounded-3xl text-cream p-8 md:p-12 text-center">
+      <h2 class="text-3xl md:text-4xl font-extrabold">Help one more meal reach someone today</h2>
+      <p class="mt-3 max-w-xl mx-auto opacity-90">Join ANNA SETU as a donor or an NGO. Registration is free.</p>
+      <a href="#/register" class="btn btn-accent text-lg mt-6">Create a free account</a>
+    </div>
+  </section>`;
+}
+
+function pLogin() {
+  $app.innerHTML = authShell(`<div class="card p-6">
+    <h1 class="text-3xl font-extrabold text-forest">Log in</h1>
+    <form onsubmit="doLogin(event)" class="mt-4 flex flex-col gap-3">
+      <label>Email<input class="field" type="email" name="email" required></label>
+      <label>Password<input class="field" type="password" name="password" required></label>
+      <button class="btn btn-primary" type="submit">Log in</button>
+    </form>
+    <p class="mt-4 text-sm">New here? <a class="underline font-semibold text-forest" href="#/register">Create an account</a></p>
+  </div>`);
+}
+async function doLogin(e) {
+  e.preventDefault(); const f = new FormData(e.target);
+  const { data, error } = await sb.auth.signInWithPassword({ email: f.get('email'), password: f.get('password') });
+  if (error) return toast(error.message, true);
+  me = data.user; await loadProfile(); if (!profile) return;
+  go(homeFor());
+}
+
+function pRegister() {
+  $app.innerHTML = authShell(`<div class="card p-6">
+    <h1 class="text-3xl font-extrabold text-forest">Create your account</h1>
+    <form onsubmit="doRegister(event)" class="mt-4 flex flex-col gap-3">
+      <label>I am joining as
+        <select class="field" name="role" required>
+          <option value="donor">A donor (restaurant, hotel, event, hostel, household)</option>
+          <option value="ngo">An NGO or recipient organisation</option>
+        </select></label>
+      <label>Your full name<input class="field" name="full_name" required></label>
+      <label>Organisation or business name (write "Household" if none)<input class="field" name="organisation_name" required></label>
+      <label>Phone number<input class="field" name="phone" type="tel" required pattern="[0-9+ ]{10,15}" title="Enter a valid phone number"></label>
+      <label>City<input class="field" name="city" required></label>
+      <label>Email<input class="field" type="email" name="email" required></label>
+      <label>Password (at least 6 characters)<input class="field" type="password" name="password" minlength="6" required></label>
+      <button class="btn btn-primary" type="submit">Create account</button>
+    </form>
+    <p class="mt-4 text-sm">Already registered? <a class="underline font-semibold text-forest" href="#/login">Log in</a></p>
+  </div>`);
+}
+async function doRegister(e) {
+  e.preventDefault(); const f = new FormData(e.target);
+  const { data, error } = await sb.auth.signUp({ email: f.get('email'), password: f.get('password'),
+    options: { data: { full_name: f.get('full_name'), organisation_name: f.get('organisation_name'), phone: f.get('phone'), city: f.get('city'), role: f.get('role') } } });
+  if (error) return toast(error.message, true);
+  if (!data.session) { toast('Account created. Check your email to confirm it, then log in.'); return go('#/login'); }
+  me = data.user; await loadProfile(); if (!profile) return;
+  toast('Welcome to ANNA SETU!'); go(homeFor());
+}
+
+async function pDonor() {
+  if (!need('donor')) return;
+  $app.innerHTML = '<div class="max-w-6xl mx-auto px-4 py-10">Loading…</div>';
+  const { data: ds, error } = await sb.from('donations').select('*').eq('donor_id', me.id).order('created_at', { ascending: false });
+  if (error) return toast(error.message, true);
+  const ids = ds.map(d => d.id);
+  let reqs = [];
+  if (ids.length) {
+    const r = await sb.from('donation_requests').select('*, profiles(full_name, organisation_name, phone)').in('donation_id', ids).order('created_at');
+    if (r.error) toast(r.error.message, true); else reqs = r.data;
+  }
+  const count = s => ds.filter(d => d.status === s).length;
+  $app.innerHTML = `<div class="max-w-6xl mx-auto px-4 py-10">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <h1 class="text-3xl font-extrabold text-forest">Welcome, ${esc(profile.full_name)}</h1>
+      <a href="#/add" class="btn btn-accent">Add a donation</a>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
+      ${[['Total', ds.length], ['Available', count('available')], ['Reserved', count('reserved')], ['Collected', count('collected')]].map(([t, n]) => `<div class="card p-4"><div class="text-3xl font-extrabold text-forest">${n}</div>${t}</div>`).join('')}
+    </div>
+    <h2 class="text-2xl font-bold text-forest mt-10">My donations</h2>
+    <div class="mt-4 flex flex-col gap-4">
+    ${ds.length ? ds.map(d => {
+      const rs = reqs.filter(r => r.donation_id === d.id);
+      return `<div class="card p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div><h3 class="text-xl font-bold text-forest">${esc(d.title)}</h3><p class="text-sm">${esc(d.quantity)} ${esc(d.unit)} · collect by ${fmt(d.collect_by)}</p></div>
+          ${statusBadge(d.status)}
+        </div>
+        ${rs.length ? `<div class="mt-3 border-t pt-3"><p class="font-semibold">Requests</p>${rs.map(r => `
+          <div class="flex flex-wrap items-center justify-between gap-2 py-2">
+            <span>${esc(r.profiles?.organisation_name || r.profiles?.full_name)} · ${esc(r.profiles?.phone)} ${statusBadge(r.status)}</span>
+            ${r.status === 'pending' ? `<span class="flex gap-2"><button class="btn btn-primary" onclick="respond('${r.id}', true)">Accept</button><button class="btn btn-danger" onclick="respond('${r.id}', false)">Reject</button></span>` : ''}
+          </div>`).join('')}</div>` : '<p class="mt-2 text-sm">No requests yet.</p>'}
+      </div>`; }).join('') : '<div class="card p-6">You have not listed any food yet. <a class="underline font-semibold text-forest" href="#/add">Add your first donation</a>.</div>'}
+    </div></div>`;
+}
+async function respond(id, accept) {
+  const { error } = await sb.rpc('respond_request', { req_id: id, accept });
+  if (error) return toast(error.message, true);
+  toast(accept ? 'Request accepted. The food is now reserved.' : 'Request rejected.'); pDonor();
+}
+
+function pAdd() {
+  if (!need('donor')) return;
+  $app.innerHTML = `<div class="max-w-2xl mx-auto px-4 py-10"><div class="card p-6">
+    <h1 class="text-3xl font-extrabold text-forest">Add a food donation</h1>
+    <form onsubmit="doAdd(event)" class="mt-4 grid gap-3">
+      <label>Food name (example: Veg biryani, 40 plates)<input class="field" name="title" required></label>
+      <div class="grid grid-cols-2 gap-3">
+        <label>Category<select class="field" name="category" required>
+          <option>Cooked food</option><option>Packaged food</option><option>Fruits and vegetables</option><option>Bakery</option><option>Other</option></select></label>
+        <label>Storage<select class="field" name="storage_info" required>
+          <option>Kept hot</option><option>Room temperature</option><option>Refrigerated</option><option>Frozen</option></select></label>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <label>Quantity<input class="field" type="number" name="quantity" min="1" step="any" required></label>
+        <label>Unit<select class="field" name="unit"><option>plates</option><option>kg</option><option>packets</option><option>litres</option></select></label>
+      </div>
+      <div class="grid md:grid-cols-2 gap-3">
+        <label>Prepared on (date and time)<input class="field" type="datetime-local" name="prepared_at" required></label>
+        <label>Collect before (date and time)<input class="field" type="datetime-local" name="collect_by" required></label>
+      </div>
+      <label>Pickup address<input class="field" name="address" required></label>
+      <label>City<input class="field" name="city" required value="${esc(profile.city)}"></label>
+      <label>Pickup instructions (gate, contact person, timing)<textarea class="field" name="instructions" rows="3"></textarea></label>
+      <label>Photo of the food (optional, up to 3 MB)<input class="field" type="file" name="photo" accept="image/*"></label>
+      <label class="flex gap-2 items-start"><input type="checkbox" name="declare" required class="mt-1.5 h-5 w-5">
+        <span>I declare that this food is safe, fresh and was prepared hygienically.</span></label>
+      <button class="btn btn-primary" type="submit">Publish donation</button>
+    </form>
+  </div></div>`;
+}
+async function doAdd(e) {
+  e.preventDefault(); const f = new FormData(e.target); const btn = e.target.querySelector('button[type=submit]');
+  const collect = new Date(f.get('collect_by')), prep = new Date(f.get('prepared_at'));
+  if (!(collect > new Date())) return toast('The collection time must be in the future.', true);
+  if (prep > new Date()) return toast('The preparation time cannot be in the future.', true);
+  if (collect <= prep) return toast('Collection time must be after the preparation time.', true);
+  btn.disabled = true;
+  let image_url = null; const file = f.get('photo');
+  if (file && file.size) {
+    if (file.size > 3 * 1024 * 1024) { btn.disabled = false; return toast('Photo is too big. Please use one under 3 MB.', true); }
+    const ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '');
+    const path = `${me.id}/${Date.now()}.${ext}`;
+    const up = await sb.storage.from('food-images').upload(path, file, { contentType: file.type });
+    if (up.error) { btn.disabled = false; return toast('Photo upload failed: ' + up.error.message, true); }
+    image_url = sb.storage.from('food-images').getPublicUrl(path).data.publicUrl;
+  }
+  const { error } = await sb.from('donations').insert({
+    donor_id: me.id, title: f.get('title'), category: f.get('category'), quantity: f.get('quantity'), unit: f.get('unit'),
+    prepared_at: prep.toISOString(), collect_by: collect.toISOString(), storage_info: f.get('storage_info'),
+    address: f.get('address'), city: f.get('city'), instructions: f.get('instructions'), image_url });
+  btn.disabled = false;
+  if (error) return toast(error.message, true);
+  toast('Donation published.'); go('#/donor');
+}
+
+async function pListings() {
+  if (!profile) { toast('Please log in to see available food.', true); return (location.hash = '#/login'); }
+  $app.innerHTML = `<div class="max-w-6xl mx-auto px-4 py-10">
+    <h1 class="text-3xl font-extrabold text-forest">Available food</h1>
+    <div class="card p-4 mt-4 grid md:grid-cols-4 gap-3 items-end">
+      <label>City<input id="fCity" class="field" placeholder="Any city"></label>
+      <label>Category<select id="fCat" class="field"><option value="">All</option><option>Cooked food</option><option>Packaged food</option><option>Fruits and vegetables</option><option>Bakery</option><option>Other</option></select></label>
+      <label>Minimum quantity<input id="fQty" type="number" min="0" class="field" placeholder="0"></label>
+      <button class="btn btn-primary" onclick="loadListings()">Apply filters</button>
+    </div>
+    <div id="list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-6">Loading…</div></div>`;
+  loadListings();
+}
+async function loadListings() {
+  let q = sb.from('donations').select('*').eq('status', 'available').gt('collect_by', new Date().toISOString()).order('collect_by');
+  const c = document.getElementById('fCity').value.trim(), cat = document.getElementById('fCat').value, qty = document.getElementById('fQty').value;
+  if (c) q = q.ilike('city', `%${c}%`); if (cat) q = q.eq('category', cat); if (qty) q = q.gte('quantity', qty);
+  const { data, error } = await q; const el = document.getElementById('list');
+  if (error) return (el.innerHTML = esc(error.message));
+  el.innerHTML = data.length ? data.map(foodCard).join('') : '<div class="card p-6 col-span-full">No food matches right now. Try different filters or check again soon.</div>';
+}
+
+async function pDetail(id) {
+  if (!profile) { toast('Please log in to see donation details.', true); return (location.hash = '#/login'); }
+  const { data: d, error } = await sb.from('donations').select('*').eq('id', id).single();
+  if (error || !d) { $app.innerHTML = '<div class="max-w-3xl mx-auto px-4 py-10">This donation is not available.</div>'; return; }
+  let existing = null;
+  if (profile.role === 'ngo') { const r = await sb.from('donation_requests').select('*').eq('donation_id', id).eq('ngo_id', me.id).maybeSingle(); existing = r.data; }
+  const expired = new Date(d.collect_by) < new Date();
+  let action = '';
+  if (profile.role === 'ngo') {
+    if (existing) action = `<p class="font-semibold">Your request status: ${statusBadge(existing.status)}</p>`;
+    else if (d.status === 'available' && !expired) action = `<button class="btn btn-accent text-lg" onclick="requestFood('${d.id}')">Request this food</button>`;
+    else action = '<p class="font-semibold">This food can no longer be requested.</p>';
+  }
+  $app.innerHTML = `<div class="max-w-3xl mx-auto px-4 py-10"><a href="${profile.role === 'ngo' ? '#/listings' : '#/donor'}" class="underline text-forest font-semibold">Back</a>
+    <div class="card overflow-hidden mt-4">
+      ${d.image_url ? `<img src="${esc(d.image_url)}" alt="${esc(d.title)}" class="w-full max-h-96 object-cover">` : ''}
+      <div class="p-6 grid gap-3">
+        <div class="flex flex-wrap justify-between gap-2"><h1 class="text-3xl font-extrabold text-forest">${esc(d.title)}</h1>${statusBadge(expired && d.status === 'available' ? 'expired' : d.status)}</div>
+        <dl class="grid sm:grid-cols-2 gap-3">
+          <div><dt class="font-semibold">Category</dt><dd>${esc(d.category)}</dd></div>
+          <div><dt class="font-semibold">Quantity</dt><dd>${esc(d.quantity)} ${esc(d.unit)}</dd></div>
+          <div><dt class="font-semibold">Prepared on</dt><dd>${fmt(d.prepared_at)}</dd></div>
+          <div><dt class="font-semibold">Collect before</dt><dd>${fmt(d.collect_by)}</dd></div>
+          <div><dt class="font-semibold">Storage</dt><dd>${esc(d.storage_info)}</dd></div>
+          <div><dt class="font-semibold">City</dt><dd>${esc(d.city)}</dd></div>
+          <div class="sm:col-span-2"><dt class="font-semibold">Pickup address</dt><dd>${esc(d.address)}</dd></div>
+          <div class="sm:col-span-2"><dt class="font-semibold">Pickup instructions</dt><dd>${esc(d.instructions || 'None')}</dd></div>
+        </dl>
+        <p class="text-sm bg-cream rounded-xl p-3">The donor has declared this food to be safe. Please check the food yourself before serving it. Do not serve anything that smells, looks or tastes wrong.</p>
+        ${action}
+      </div></div></div>`;
+}
+async function requestFood(id) {
+  const { error } = await sb.from('donation_requests').insert({ donation_id: id, ngo_id: me.id });
+  if (error) return toast(error.code === '23505' ? 'You have already requested this food.' : error.message, true);
+  toast('Request sent to the donor.'); go('#/ngo');
+}
+
+async function pNgo() {
+  if (!need('ngo')) return;
+  $app.innerHTML = '<div class="max-w-6xl mx-auto px-4 py-10">Loading…</div>';
+  const { data, error } = await sb.from('donation_requests').select('*, donations(*)').eq('ngo_id', me.id).order('created_at', { ascending: false });
+  if (error) return toast(error.message, true);
+  const n = s => data.filter(r => r.status === s).length;
+  $app.innerHTML = `<div class="max-w-6xl mx-auto px-4 py-10">
+    <div class="flex flex-wrap justify-between items-center gap-3"><h1 class="text-3xl font-extrabold text-forest">Welcome, ${esc(profile.organisation_name || profile.full_name)}</h1>
+    <a href="#/listings" class="btn btn-accent">Find food</a></div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
+      ${[['Pending', n('pending')], ['Accepted', n('accepted')], ['Rejected', n('rejected')], ['Collected', n('collected')]].map(([t, c]) => `<div class="card p-4"><div class="text-3xl font-extrabold text-forest">${c}</div>${t}</div>`).join('')}
+    </div>
+    <h2 class="text-2xl font-bold text-forest mt-10">My requests</h2>
+    <div class="mt-4 flex flex-col gap-4">
+    ${data.length ? data.map(r => `<div class="card p-4 flex flex-wrap items-center justify-between gap-3">
+      <div><h3 class="text-xl font-bold text-forest">${esc(r.donations?.title)}</h3>
+        <p class="text-sm">${esc(r.donations?.quantity)} ${esc(r.donations?.unit)} · ${esc(r.donations?.city)} · collect by ${fmt(r.donations?.collect_by)}</p>
+        ${r.status === 'accepted' ? `<p class="text-sm mt-1 font-semibold">Pickup: ${esc(r.donations?.address)}. ${esc(r.donations?.instructions)}</p>` : ''}</div>
+      <div class="flex items-center gap-3">${statusBadge(r.status)}
+        ${r.status === 'accepted' ? `<button class="btn btn-primary" onclick="confirmCollect('${r.id}')">Confirm collection</button>` : ''}</div>
+    </div>`).join('') : '<div class="card p-6">You have not requested any food yet. <a class="underline font-semibold text-forest" href="#/listings">Browse available food</a>.</div>'}
+    </div></div>`;
+}
+async function confirmCollect(id) {
+  const { error } = await sb.rpc('confirm_collection', { req_id: id });
+  if (error) return toast(error.message, true);
+  toast('Collection confirmed. Thank you!'); pNgo();
+}
+
+async function pAdmin() {
+  if (!need('admin')) return;
+  $app.innerHTML = '<div class="max-w-6xl mx-auto px-4 py-10">Loading…</div>';
+  const [u, d, r] = await Promise.all([
+    sb.from('profiles').select('*').order('created_at', { ascending: false }).limit(300),
+    sb.from('donations').select('*, profiles(full_name, organisation_name)').order('created_at', { ascending: false }).limit(300),
+    sb.from('donation_requests').select('*', { count: 'exact', head: true })]);
+  if (u.error || d.error) return toast((u.error || d.error).message, true);
+  $app.innerHTML = `<div class="max-w-6xl mx-auto px-4 py-10">
+    <h1 class="text-3xl font-extrabold text-forest">Admin dashboard</h1>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
+      ${[['Users', u.data.length], ['Donations', d.data.length], ['Requests', r.count ?? 0], ['Completed', d.data.filter(x => x.status === 'collected').length]].map(([t, n]) => `<div class="card p-4"><div class="text-3xl font-extrabold text-forest">${n}</div>${t}</div>`).join('')}
+    </div>
+    <h2 class="text-2xl font-bold text-forest mt-10">Users</h2>
+    <div class="card mt-3 overflow-x-auto"><table class="w-full text-left text-sm">
+      <thead class="bg-[#e9e3d1]"><tr><th class="p-3">Name</th><th class="p-3">Organisation</th><th class="p-3">Role</th><th class="p-3">City</th><th class="p-3">Phone</th><th class="p-3">Status</th><th class="p-3">Action</th></tr></thead>
+      <tbody>${u.data.map(x => `<tr class="border-t"><td class="p-3">${esc(x.full_name)}</td><td class="p-3">${esc(x.organisation_name)}</td><td class="p-3">${esc(x.role)}</td><td class="p-3">${esc(x.city)}</td><td class="p-3">${esc(x.phone)}</td>
+        <td class="p-3">${x.is_suspended ? 'Suspended' : 'Active'}</td>
+        <td class="p-3">${x.role === 'admin' ? '' : `<button class="btn ${x.is_suspended ? 'btn-primary' : 'btn-danger'}" onclick="suspend('${x.id}', ${!x.is_suspended})">${x.is_suspended ? 'Reactivate' : 'Suspend'}</button>`}</td></tr>`).join('')}</tbody></table></div>
+    <h2 class="text-2xl font-bold text-forest mt-10">Donations</h2>
+    <div class="card mt-3 overflow-x-auto"><table class="w-full text-left text-sm">
+      <thead class="bg-[#e9e3d1]"><tr><th class="p-3">Food</th><th class="p-3">Donor</th><th class="p-3">Quantity</th><th class="p-3">Collect by</th><th class="p-3">Status</th><th class="p-3">Action</th></tr></thead>
+      <tbody>${d.data.map(x => `<tr class="border-t"><td class="p-3">${esc(x.title)}</td><td class="p-3">${esc(x.profiles?.organisation_name || x.profiles?.full_name)}</td><td class="p-3">${esc(x.quantity)} ${esc(x.unit)}</td><td class="p-3">${fmt(x.collect_by)}</td><td class="p-3">${statusBadge(x.status)}</td>
+        <td class="p-3">${x.status === 'available' || x.status === 'reserved' ? `<button class="btn btn-danger" onclick="removeDonation('${x.id}')">Remove unsafe listing</button>` : ''}</td></tr>`).join('')}</tbody></table></div>
+  </div>`;
+}
+async function suspend(id, flag) {
+  const { error } = await sb.from('profiles').update({ is_suspended: flag }).eq('id', id);
+  if (error) return toast(error.message, true); toast(flag ? 'User suspended.' : 'User reactivated.'); pAdmin();
+}
+async function removeDonation(id) {
+  if (!confirm('Remove this listing? It will no longer be visible to NGOs.')) return;
+  const { error } = await sb.from('donations').update({ status: 'removed' }).eq('id', id);
+  if (error) return toast(error.message, true); toast('Listing removed.'); pAdmin();
+}
+
+function pSafety() {
+  $app.innerHTML = `<div class="max-w-3xl mx-auto px-4 py-10"><div class="card p-6">
+    <h1 class="text-3xl font-extrabold text-forest">Food safety guidelines</h1>
+    <p class="mt-3">ANNA SETU only connects people. It cannot check the food itself, so donors and receivers share the responsibility for safety.</p>
+    <h2 class="text-xl font-bold text-forest mt-5">For donors</h2>
+    <ul class="list-disc pl-6 mt-2 grid gap-1"><li>Donate only food that you would eat yourself.</li><li>Enter the real preparation time and a realistic collection deadline.</li><li>Keep hot food hot and cold food cold until it is collected.</li><li>Use clean, covered containers.</li><li>Do not list food that is stale, half-eaten or past its date.</li></ul>
+    <h2 class="text-xl font-bold text-forest mt-5">For NGOs and receivers</h2>
+    <ul class="list-disc pl-6 mt-2 grid gap-1"><li>Collect the food before the deadline and carry it in clean containers.</li><li>Check the smell, look and temperature before serving.</li><li>Do not serve food if you have any doubt about it.</li><li>Serve cooked food as soon as possible after collection.</li></ul>
+    <h2 class="text-xl font-bold text-forest mt-5">Reporting a problem</h2>
+    <p class="mt-2">If you see an expired, unsafe or suspicious listing, contact the ANNA SETU administrator. The administrator can remove the listing and suspend the account.</p>
+  </div></div>`;
+}
+
+function imgGone(img) {
+  const fig = img.closest('figure'); if (fig) fig.remove();
+  const g = document.getElementById('gallery');
+  if (g && !g.querySelector('img')) { const sec = g.closest('section'); if (sec) sec.remove(); }
+}
+function authShell(inner) {
+  return `<div class="grid md:grid-cols-2" style="min-height:calc(100vh - 120px)">
+    <div class="auth-photo hidden md:flex flex-col justify-end p-12 text-cream">
+      <h2 class="text-4xl font-extrabold">Every meal saved reaches someone who needs it.</h2>
+      <p class="mt-3 opacity-90 max-w-md">Join the bridge between surplus food and the people and organisations who can use it.</p>
+    </div>
+    <div class="flex items-center justify-center px-4 py-10"><div class="w-full max-w-lg">${inner}</div></div></div>`;
+}
+
+function avatar(p) {
+  const ini = (p.name || '?').split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
+  return `<div class="relative w-28 h-28 rounded-full bg-forest text-cream flex items-center justify-center text-3xl font-extrabold overflow-hidden mx-auto">${esc(ini)}${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()">` : ''}</div>`;
+}
+const isSet = v => v && !/^(Your |Team Member)/.test(v);
+
+function pAbout() {
+  const f = SITE.founder;
+  const origin = [SITE.college, SITE.university].filter(isSet).join(', ');
+  const values = [['Safety first', 'Every listing carries preparation time, storage details and a donor declaration. Unsafe listings can be removed.'],
+    ['Transparency', 'Donors see who requested their food. Receivers see exactly where and when to collect it.'],
+    ['Dignity', 'Food is shared with respect. Recipients are organisations that serve people, not anonymous queues.'],
+    ['Simplicity', 'A few clear steps, plain language and a design that works on any phone.']];
+  const different = ['Search food by city, category and quantity', 'Urgent listings are marked when less than 3 hours remain', 'Food is hidden automatically once its collection deadline passes',
+    'Donors accept or reject each request and the platform keeps a clear status trail', 'Live impact numbers: donations, collections and portions rescued', 'Administrators can remove unsafe listings and suspend accounts'];
+  const faqs = [['Is ANNA SETU free?', 'Yes. Registering, listing food and requesting food are all free.'],
+    ['Who can donate food?', 'Restaurants, hotels, caterers, wedding and event organisers, hostels, colleges and households.'],
+    ['Who can request food?', 'NGOs, charitable organisations, community kitchens, shelters and orphanages.'],
+    ['Does ANNA SETU guarantee that the food is safe?', 'No. ANNA SETU connects donors and receivers. Donors declare that their food is fresh, and receivers must check the food before serving it. Please read our food safety guidelines.'],
+    ['What if I see an unsafe or expired listing?', 'Report it to the administrator. The administrator can remove the listing and suspend the account.'],
+    ['How is my information used?', 'Your details are used only to run the platform, for example to let a donor and an NGO contact each other about a pickup.']];
+  const mail = SITE.contactEmail ? `<a class="btn btn-light" href="mailto:${esc(SITE.contactEmail)}">Email us</a>` : '';
+  $app.innerHTML = `
+  <section class="hero hero-photo text-cream">
+    <div class="max-w-6xl mx-auto px-4 py-14 md:py-20">
+      <h1 class="font-extrabold text-4xl md:text-6xl">About ANNA SETU</h1>
+      <p class="mt-4 text-xl max-w-2xl opacity-90">A bridge between surplus food and the people who need it. Anna means food. Setu means bridge.</p>
+      ${origin ? `<p class="mt-3 opacity-80">A BCA final-year project at ${esc(origin)}${isSet(SITE.guide) ? `, guided by ${esc(SITE.guide)}` : ''}.</p>` : ''}
+    </div>
+  </section>
+
+  <section class="max-w-6xl mx-auto px-4 mt-14">
+    <h2 class="text-3xl font-extrabold text-forest">Why ANNA SETU exists</h2>
+    <p class="mt-3 max-w-3xl text-lg">Every day, restaurants, hotels, marriage functions, hostels and homes end up with edible food they cannot use. At the same time, NGOs, shelters and community kitchens are looking for food. The two sides rarely find each other in time. ANNA SETU is a simple digital platform that brings them together, so that good food is eaten instead of wasted.</p>
+  </section>
+
+  <section class="max-w-6xl mx-auto px-4 mt-12 grid md:grid-cols-2 gap-5">
+    <div class="card p-6 border-t-8 border-t-saffron"><h2 class="text-2xl font-extrabold text-forest">Our vision</h2>
+      <p class="mt-3">To build a reliable, accessible and transparent digital platform that makes food redistribution easier, faster and more organised for every community.</p></div>
+    <div class="card p-6 border-t-8 border-t-forest"><h2 class="text-2xl font-extrabold text-forest">Our mission</h2>
+      <ul class="mt-3 grid gap-2 list-disc pl-5"><li>Reduce avoidable food waste.</li><li>Connect surplus food donors with people and organisations that need food.</li><li>Keep food safety at the centre of every donation.</li><li>Show the real impact of every meal rescued.</li></ul></div>
+  </section>
+
+  <section class="max-w-6xl mx-auto px-4 mt-16">
+    <h2 class="text-3xl font-extrabold text-forest">What we stand for</h2>
+    <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      ${values.map(([t, d]) => `<div class="card card-hover p-5"><h3 class="text-xl font-bold text-forest">${t}</h3><p class="mt-2 text-sm">${d}</p></div>`).join('')}
+    </div>
+  </section>
+
+  <section class="max-w-6xl mx-auto px-4 mt-16">
+    <h2 class="text-3xl font-extrabold text-forest">What makes ANNA SETU different</h2>
+    <ul class="mt-6 grid md:grid-cols-2 gap-3">
+      ${different.map(t => `<li class="card p-4 flex gap-3 items-start"><span class="mt-1 w-5 h-5 rounded-full bg-saffron text-white text-xs font-bold flex items-center justify-center shrink-0">✓</span><span>${t}</span></li>`).join('')}
+    </ul>
+  </section>
+
+  <section class="max-w-6xl mx-auto px-4 mt-16">
+    <h2 class="text-3xl font-extrabold text-forest">Meet the founder</h2>
+    <div class="card mt-6 p-6 md:p-8 grid md:grid-cols-4 gap-6 items-center">
+      <div class="text-center">${avatar(f)}<h3 class="mt-3 text-xl font-bold text-forest">${esc(f.name)}</h3><p class="text-sm">${esc(f.role)}</p></div>
+      <div class="md:col-span-3"><p class="text-lg italic">“${esc(f.message)}”</p></div>
+    </div>
+  </section>
+
+  <section class="max-w-6xl mx-auto px-4 mt-16">
+    <h2 class="text-3xl font-extrabold text-forest">Our team</h2>
+    <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      ${[f, ...SITE.team].map(p => `<div class="card card-hover p-6 text-center">${avatar(p)}<h3 class="mt-3 text-lg font-bold text-forest">${esc(p.name)}</h3><p class="text-sm">${esc(p.role)}</p></div>`).join('')}
+    </div>
+  </section>
+
+  <section class="max-w-3xl mx-auto px-4 mt-16">
+    <h2 class="text-3xl font-extrabold text-forest">Frequently asked questions</h2>
+    <div class="mt-6 grid gap-3">
+      ${faqs.map(([q, a]) => `<details class="card p-4"><summary class="font-bold text-forest cursor-pointer">${q}</summary><p class="mt-2">${a}</p></details>`).join('')}
+    </div>
+  </section>
+
+  <section class="max-w-6xl mx-auto px-4 mt-16">
+    <div class="cta-photo rounded-3xl text-cream p-8 md:p-12 text-center">
+      <h2 class="text-3xl font-extrabold">Be part of the bridge</h2>
+      <p class="mt-3 max-w-xl mx-auto opacity-90">Donate surplus food or register your organisation to receive it.</p>
+      <div class="mt-6 flex flex-wrap gap-3 justify-center"><a href="#/register" class="btn btn-accent text-lg">Join ANNA SETU</a>${mail}</div>
+    </div>
+  </section>`;
+}
+
+// ---------------- ROUTER ----------------
+async function route() {
+  nav();
+  const parts = (location.hash || '#/').slice(2).split('/');
+  const name = parts[0] || 'home';
+  window.scrollTo(0, 0);
+  if (name === 'safety') return pSafety();
+  const pages = { about: pAbout, home: pHome, login: pLogin, register: pRegister, donor: pDonor, add: pAdd, listings: pListings, ngo: pNgo, admin: pAdmin };
+  if (name === 'donation') return pDetail(parts[1]);
+  (pages[name] || pHome)();
+}
+
+(async function start() {
+  if (!configured) {
+    $app.innerHTML = `<div class="max-w-2xl mx-auto px-4 py-16"><div class="card p-6 border-l-8 border-l-saffron">
+      <h1 class="text-2xl font-extrabold text-forest">Setup needed</h1>
+      <p class="mt-2">Open <b>index.html</b> in a text editor and paste your Supabase project URL and anon public key at the top of the script, then save and reload.</p></div></div>`;
+    return;
+  }
+  const { data: { session } } = await sb.auth.getSession();
+  if (session) { me = session.user; await loadProfile(); }
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
+</body>
+</html>
